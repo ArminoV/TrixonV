@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF7;
+    --ink:#1B1B1D;
+    --ink-soft:#5B5A56;
+    --border:#1B1B1D;
+    --coral:#FF6B4A;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important; transition:none !important;}}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    padding:32px 20px 64px;
+  }
+  .wrap{max-width:900px; margin:0 auto;}
+
+  .top{
+    display:flex;
+    align-items:center;
+    gap:22px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+  }
+  .logo{
+    width:88px; height:88px; border-radius:50%;
+    border:2px solid var(--border);
+    background:#FFDCC4;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-weight:700; font-size:15px;
+    flex-shrink:0;
+    overflow:hidden;
+  }
+  .logo img{width:100%; height:100%; object-fit:cover;}
+  .name-about{display:flex; flex-direction:column; gap:2px;}
+  .name-about .name{
+    font-family:'Fraunces', serif; font-weight:700; font-size:34px;
+  }
+  .name-about a{
+    color:var(--ink-soft); text-decoration:none; font-size:15px;
+    border-bottom:1px solid transparent;
+  }
+  .name-about a:hover, .name-about a:focus-visible{border-bottom-color:var(--ink);}
+
+  nav.social{
+    border:2px solid var(--border);
+    border-radius:100px;
+    padding:12px 22px;
+    display:flex;
+    justify-content:center;
+    gap:22px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+    background:#fff;
+  }
+  nav.social a{
+    color:var(--ink); text-decoration:none; font-size:14px; font-weight:500;
+    display:flex; align-items:center; gap:6px;
+  }
+  nav.social a:hover, nav.social a:focus-visible{color:var(--coral);}
+
+  .title{
+    font-family:'Fraunces', serif; font-weight:600; font-size:20px;
+    margin:8px 0 16px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:16px;
+  }
+  .card{
+    aspect-ratio:3/4;
+    border:2px solid var(--border);
+    border-radius:var(--radius);
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:16px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);}
+
+  .card img.thumb{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  }
+  .card .label{
+    position:relative; z-index:1;
+    font-family:'Fraunces', serif; font-weight:600; font-size:16px;
+    background:rgba(255,255,255,.85);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:4px 10px;
+    align-self:flex-start;
+  }
+  .card a.stretch{position:absolute; inset:0; z-index:2;}
+  .card a.stretch:focus-visible{outline:3px solid var(--coral); outline-offset:-3px;}
+
+  footer{text-align:center; margin-top:32px; font-size:12px; color:var(--ink-soft);}
+
+  @media (max-width:640px){
+    .grid{grid-template-columns:repeat(2, 1fr);}
+    .name-about .name{font-size:26px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="logo">Logo</div>
+    <div class="name-about">
+      <div class="name">Your Name</div>
+      <a href="#about">About</a>
+    </div>
+  </div>
+
+  <nav class="social" aria-label="Social media">
+    <a href="https://instagram.com/yourname">Instagram</a>
+    <a href="https://youtube.com/@yourname">YouTube</a>
+    <a href="https://tiktok.com/@yourname">TikTok</a>
+    <a href="https://twitter.com/yourname">X / Twitter</a>
+    <a href="mailto:hello@yourname.com">Email</a>
+  </nav>
+
+  <div class="title" id="about">Videos</div>
+
+  <div class="grid" id="video-grid"></div>
+
+  <footer>Built with a single HTML file — edit freely, no build step needed.</footer>
+</div>
+
+<script>
+  /* ============================================
+     EDIT YOUR VIDEOS HERE — add or remove as many
+     entries as you want, the grid builds itself.
+
+     label : title shown on the card
+     link  : where the card links to (YouTube, TikTok, etc.)
+     color : background color when there's no thumbnail
+             (try: "#FFDCC4" "#C9F2E1" "#E4DBFF" "#CDE7FF" "#ffffff")
+     thumb : (optional) image URL for a thumbnail. Leave "" for none.
+     ============================================ */
+  const videos = [
+    { label: "Vid 1", link: "#", color: "#FFDCC4", thumb: "" },
+    { label: "Vid 2", link: "#", color: "#C9F2E1", thumb: "" },
+    { label: "Vid 3", link: "#", color: "#CDE7FF", thumb: "" },
+    { label: "Vid 4", link: "#", color: "#E4DBFF", thumb: "" },
+    { label: "Vid 5", link: "#", color: "#ffffff", thumb: "" },
+    { label: "Vid 6", link: "#", color: "#FFDCC4", thumb: "" },
+    // { label: "Vid 7", link: "https://youtube.com/watch?v=...", color: "#C9F2E1", thumb: "" },
+    // add more lines like the one above — no limit
+  ];
+
+  const grid = document.getElementById("video-grid");
+  videos.forEach((v) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    if (!v.thumb) card.style.background = v.color || "#ffffff";
+
+    const thumbHTML = v.thumb ? `<img class="thumb" src="${v.thumb}" alt="${v.label}">` : "";
+
+    card.innerHTML = `
+      ${thumbHTML}
+      <a class="stretch" href="${v.link}" aria-label="Watch ${v.label}"></a>
+      <span class="label">${v.label}</span>
+    `;
+    grid.appendChild(card);
+  });
+</script>
+</body>
+</html>
